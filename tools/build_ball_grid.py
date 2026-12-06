@@ -5,9 +5,12 @@ FT='/home/claude/fonts/Bebas.ttf'
 def bar(bg, lines, path):
     ft=ImageFont.truetype(FT,92)
     im=Image.new('RGBA',(1080,192),bg+(255,)); d=ImageDraw.Draw(im)
-    for (txt,col),top in zip(lines,[15,104]):
-        bb=d.textbbox((0,0),txt,font=ft)
-        d.text((540-(bb[2]-bb[0])/2-bb[0], top-bb[1]),txt,font=ft,fill=col+(255,))
+    for line,top in zip(lines,[15,104]):
+        segs=line if isinstance(line,list) else [line]
+        full=''.join(t for t,_ in segs)
+        bb=d.textbbox((0,0),full,font=ft); x=540-(bb[2]-bb[0])/2-bb[0]; y=top-bb[1]
+        for t,col in segs:
+            d.text((x,y),t,font=ft,fill=col+(255,)); x+=d.textlength(t,font=ft)
     im.save(path)
 def numbers(path):
     ft=ImageFont.truetype(FT,78)
@@ -19,13 +22,13 @@ def numbers(path):
 CREAM=(240,238,234); RED=(226,38,36); BLK=(16,8,0)
 cfg={
  'A': dict(order=[1,2,3,4,5,6], off=[0,0,0,0,0,0], H=4.0, bg=(8,8,8),
-           hook=[('BETONFÜSSE',RED),('ODER GESCHMEIDIG?',CREAM)],
-           cta=[('WELCHE ÜBUNG',CREAM),('SCHAFFST DU NICHT?',RED)],
-           out='Ball6er_Betonfuesse_7s.mp4'),
+           hook=[('WIE VIELE',RED),('SCHAFFST DU?',CREAM)],
+           cta=[('WIE VIELE',RED),('SCHAFFST DU?',CREAM)],
+           out='Ball6er_WieVieleSchaffstDu_7s.mp4'),
  'B': dict(order=[4,1,6,3,2,5], off=[1.2,0.8,1.0,1.5,0.6,0.9], H=4.5, bg=(253,212,8),
-           hook=[('6 ÜBUNGEN,',BLK),('1 BALL',BLK)],
-           cta=[('WELCHE ÜBUNG',BLK),('SCHAFFST DU NICHT?',BLK)],
-           out='Ball6er_6Uebungen1Ball_8s.mp4'),
+           hook=[[('DER ',BLK),('TOD',RED),(' FÄNGT',BLK)],('IN DEN FÜSSEN AN',BLK)],
+           cta=[[('DER ',BLK),('TOD',RED),(' FÄNGT',BLK)],('IN DEN FÜSSEN AN',BLK)],
+           out='Ball6er_TodFuesse_8s.mp4'),
 }
 v=sys.argv[1]; c=cfg[v]
 CTA0, CTA1 = 6.7, 10.2
