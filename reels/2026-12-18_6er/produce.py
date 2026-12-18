@@ -49,7 +49,7 @@ def badge(n, path, size=110):
     im.save(path)
 
 
-def bar(lines, path, w=W, h=BAR_H, size=96):
+def bar(lines, path, w=W, h=BAR_H, size=96, sw=0):
     ft = ImageFont.truetype(BEBAS, size)
     im = Image.new('RGBA', (w, h), CREAM + (255,)); d = ImageDraw.Draw(im)
     lh = size * 1.12; top0 = (h - lh * len(lines)) / 2
@@ -58,7 +58,7 @@ def bar(lines, path, w=W, h=BAR_H, size=96):
         full = ''.join(t for t, _ in segs)
         bb = d.textbbox((0, 0), full, font=ft); x = w / 2 - (bb[2] - bb[0]) / 2 - bb[0]; y = top0 + i * lh - bb[1] + 4
         for t, col in segs:
-            d.text((x, y), t, font=ft, fill=col + (255,)); x += d.textlength(t, font=ft)
+            d.text((x, y), t, font=ft, fill=col + (255,), stroke_width=sw, stroke_fill=col + (255,)); x += d.textlength(t, font=ft) + sw
     im.save(path)
 
 
@@ -158,7 +158,7 @@ def grid(name, tiles, hooks, dur):
     for k in range(6):
         badge(k + 1, f'{TMP}/b{k+1}.png'); ins += ['-i', f'{TMP}/b{k+1}.png']
     for j, (lines, a, b) in enumerate(hooks):
-        bar(lines, f'{TMP}/{name}_h{j}.png', size=84); ins += ['-i', f'{TMP}/{name}_h{j}.png']
+        bar(lines, f'{TMP}/{name}_h{j}.png', size=80, sw=3); ins += ['-i', f'{TMP}/{name}_h{j}.png']
     pos = [(0, 0), (TW, 0), (0, 768), (TW, 768), (0, 1344), (TW, 1344)]
     fc += f'color=c=0xFFF6D6:s={W}x{H}:d={dur}:r=30[bg];'; prev = 'bg'
     for k in range(6):
